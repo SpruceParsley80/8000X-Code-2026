@@ -46,7 +46,7 @@ motor RightHalfmotor  = motor(PORT18, ratio18_1, false);
 
 // Left SIDE
 //full motor
-motor LeftFront = motor(PORT19, ratio6_1, true);
+motor LeftFront = motor(PORT16, ratio6_1, true);
 motor LeftBack  = motor(PORT17,  ratio6_1, true);
 // half motor
 motor LeftHalfmotor  = motor(PORT2,  ratio18_1, true); //20  -> 2 b/c 20 no 
@@ -83,7 +83,7 @@ motor_group RightDrive = motor_group(
 // ================= INTAKE =================
 // it is supposed to be 5 but fr rightnow i am chqging it for the intertial sensor to work properly
 motor Lift1 = motor(PORT8, ratio18_1, false);
-motor Lift2 = motor(PORT9, ratio18_1, true);
+motor Lift2 = motor(PORT1, ratio18_1, true);
 
 
 
