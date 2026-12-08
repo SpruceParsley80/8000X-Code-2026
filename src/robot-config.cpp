@@ -36,20 +36,20 @@ controller Controller = controller(primary);
 
 // Right SIDE
 //full motor 
-motor RightFront = motor(PORT13,  ratio6_1, false); //13 -> 13
-motor RightBack  = motor(PORT15, ratio6_1, false);
+motor RightFront = motor(PORT18,  ratio6_1, false); //13 -> 13
+motor RightBack  = motor(PORT20, ratio6_1, false);
 //half motor
-motor RightHalfmotor  = motor(PORT18, ratio18_1, false);
+motor RightHalfmotor  = motor(PORT19, ratio18_1, false);
 
 
 
 
 // Left SIDE
 //full motor
-motor LeftFront = motor(PORT16, ratio6_1, true);
-motor LeftBack  = motor(PORT17,  ratio6_1, true);
+motor LeftFront = motor(PORT3, ratio6_1, true);
+motor LeftBack  = motor(PORT5,  ratio6_1, true);
 // half motor
-motor LeftHalfmotor  = motor(PORT2,  ratio18_1, true); //20  -> 2 b/c 20 no 
+motor LeftHalfmotor  = motor(PORT4,  ratio18_1, true); //20  -> 2 b/c 20 no 
 
 
 
@@ -82,12 +82,12 @@ motor_group RightDrive = motor_group(
 
 // ================= INTAKE =================
 // it is supposed to be 5 but fr rightnow i am chqging it for the intertial sensor to work properly
-motor Lift1 = motor(PORT8, ratio18_1, false);
-motor Lift2 = motor(PORT1, ratio18_1, true);
+motor Lift1 = motor(PORT7, ratio18_1, false);
+motor Lift2 = motor(PORT2, ratio18_1, true);
 
 
 
-
+ 
 motor_group Lift = motor_group(
   Lift1,
   Lift2
@@ -103,11 +103,11 @@ motor_group Lift = motor_group(
 // ================= OTHER MOTORS =================
 
 
-motor Claw1 = motor(PORT5, ratio6_1, false); //change as needed
+motor Claw1 = motor(PORT16, ratio6_1, false); //change as needed
 
 motor_group Claw = motor_group(Claw1);
 
-motor toggle = motor(PORT7, ratio18_1, false);
+motor toggle = motor(PORT17, ratio18_1, false);
 
 distance backDistance = distance(PORT1);
 

@@ -4,6 +4,7 @@
 
 
 using namespace vex;
+extern double liftPreset;
 competition Competition;
 
 
@@ -266,34 +267,32 @@ while(!auto_started){
 
 void autonomous(void) {
 auto_started = true;
-// RightAuton();
-
-LeftAuton();
-// switch(current_auton_selection){
-//   case 0:
-//   break;
-//   case 1:       
-//     drive_test();
-//     break;
-//   case 2:
-//     turn_test();
-//     break;
-//   case 3:
-//     swing_test();
-//     break;
-//   case 4:
-//     full_test();
-//     break;
-//   case 5:
-//     odom_test();
-//     break;
-//   case 6:
-//     tank_odom_test();
-//     break;
-//   case 7:
-//     holonomic_odom_test();
-//     break;
-// }
+switch(current_auton_selection){
+  case 0:
+  RightAuton();
+  break;
+  case 1:       
+    drive_test();
+    break;
+  case 2:
+    turn_test();
+    break;
+  case 3:
+    swing_test();
+    break;
+  case 4:
+    full_test();
+    break;
+  case 5:
+    odom_test();
+    break;
+  case 6:
+    tank_odom_test();
+    break;
+  case 7:
+    holonomic_odom_test();
+    break;
+}
 }
 
 
@@ -384,12 +383,15 @@ LeftAuton();
 //     Lift1.spinToPosition(target, rev, 70, velocityUnits::pct, false);
 //     Lift2.spinToPosition(target, rev, 70, velocityUnits::pct, false);
 // }
+bool movingLift = false;
 void usercontrol(void) {
 // User control code here, inside the loop
 // Toggles for the winch
 Lift1.resetPosition();
 Lift2.resetPosition();
 Lift.resetPosition();
+Lift.setVelocity(100, pct);
+Lift.setTimeout(2, seconds);
 
 while (1) {
   
@@ -434,23 +436,38 @@ while (1) {
 
 
   if (Controller.ButtonR1.pressing()) {
-   Lift.spin(fwd, 120, volt);
- }
- else if (Controller.ButtonR2.pressing()) {
-   Lift.spin(reverse, 120, volt);
- }
- else {
-   Lift.stop(hold);
- }
- if (Controller.ButtonL2.pressing()) {
+    Lift.spin(fwd, 120, volt);
+  }
+  else if (Controller.ButtonR2.pressing()) {
+    Lift.spin(reverse, 120, volt);
+  }
+  else if(Controller.ButtonA.pressing()) {
+    thread moveLiftThread = thread([](){
+      movingLift = true;
+      Lift.spinToPosition(0, degrees, true);
+      movingLift = false;
+    });
+  }
+  else if (Controller.ButtonB.pressing()) {
+    thread moveLiftThread = thread([](){
+      movingLift = true;
+      Lift.spinToPosition(360, degrees, true);
+      movingLift = false;
+    });
+  }
+  else if (!movingLift) {
+    Lift.stop(hold);
+  }
+ 
+ if (Controller.ButtonL1.pressing()) {
    Claw.spin(reverse, 12, volt);
- } else if (Controller.ButtonL1.pressing()) {
+ } else if (Controller.ButtonL2.pressing()) {
    Claw.spin(fwd, 12, volt);
  } else {
    Claw.stop(hold);
  }
   
-if (Controller.ButtonUp.pressing()) {
+if (Controller.ButtonX.pressing()) {
    toggle.spin(fwd, 60, volt);
  } else if (Controller.ButtonDown.pressing()) {
    toggle.spin(reverse, 60, volt);
@@ -458,9 +475,7 @@ if (Controller.ButtonUp.pressing()) {
    toggle.stop(hold);
  }
 
-if (Controller.ButtonA.pressing()){
-  Lift.spinToPosition(0, degrees, 100, velocityUnits::pct);
-} 
+
 
 //clean up as needed when we arent in such a time crunch
 
